@@ -56,3 +56,38 @@ Each departmental folder uses explicit NTFS permissions. Existing SYSTEM and Adm
 ## Next Steps
 
 Deploy a Windows 11 workstation, join it to the Active Directory domain, and validate departmental file access using employee accounts.
+
+## Access Validation Results
+
+### Test Environment
+- Client Workstation: SDT-CLIENT01
+- Domain: ad.sentineldefense.test
+- Test User: SENTINEL\alex.morgan
+- Department: IT
+
+### Departmental Access Testing
+
+| Department | Expected Access | Actual Result |
+|---|---|---|
+| IT | Allowed | Successful |
+| HR | Denied | Access Denied |
+| Finance | Denied | Access Denied |
+| Engineering | Denied | Access Denied |
+
+### Validation Summary
+
+- Successfully authenticated to the domain using Alex Morgan's Active Directory account.
+- Verified IT security group membership using `whoami /groups`.
+- Successfully created a test file inside the IT department folder.
+- Confirmed access was denied to HR, Finance, and Engineering folders.
+- Corrected NTFS permissions to enforce departmental access restrictions.
+
+### Outcome
+
+Successfully implemented and tested role-based departmental file access using Active Directory global security groups and NTFS permissions.
+
+This lab demonstrates the principle of least privilege by restricting employees to the resources required for their department.
+
+### Evidence
+
+Screenshots documenting successful access and denied access are stored in the `screenshots` directory.
